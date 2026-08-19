@@ -1,6 +1,6 @@
 # network
 
-Creates a corporate LAN network in UniFi Network Controller with a specific VLAN ID. DHCP is disabled by default as it is handled by MikroTik.
+Cria uma rede VLAN-only no UniFi Network Controller com gateway de terceiros (MikroTik). O UniFi não gerencia DHCP nem roteamento — apenas o VLAN ID, subnet e DHCP guarding apontando pro gateway MikroTik.
 
 ## Providers
 
@@ -20,11 +20,13 @@ Creates a corporate LAN network in UniFi Network Controller with a specific VLAN
 |------|-------------|------|---------|:--------:|
 | name | Network name in UniFi Controller | `string` | n/a | yes |
 | vlan_id | VLAN ID | `number` | n/a | yes |
-| subnet | Subnet in CIDR notation | `string` | n/a | yes |
-| dhcp_enabled | Enable UniFi DHCP | `bool` | `false` | no |
+| subnet | Gateway IP + prefix em CIDR (host = gateway MikroTik). Ex.: 192.168.20.1/28 | `string` | n/a | yes |
+| dhcp_guarding_servers | Servidores DHCP autorizados (MikroTik). Default: gateway do subnet | `list(string)` | `null` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
 | network_id | UniFi network resource ID |
+| gateway | IP do gateway da rede |
+| subnet | Subnet da rede em CIDR |

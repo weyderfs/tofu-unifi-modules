@@ -25,15 +25,9 @@ variable "passphrase" {
 }
 
 variable "wpa3_support" {
-  description = "Enable WPA3-SAE support"
+  description = "Enable WPA3-SAE support (security fica wpapsk; WPA3/WPA2 misto habilitado via wpa3_transition)"
   type        = bool
   default     = false
-}
-
-variable "wpa2_support" {
-  description = "Enable WPA2 fallback support"
-  type        = bool
-  default     = true
 }
 
 variable "client_isolation" {
@@ -42,8 +36,14 @@ variable "client_isolation" {
   default     = false
 }
 
-variable "ap_group_ids" {
-  description = "List of AP group IDs"
-  type        = list(string)
-  default     = ["all"]
+variable "ap_group_name" {
+  description = "Nome do AP group que recebe o SSID"
+  type        = string
+  default     = "Default"
+}
+
+variable "user_group_name" {
+  description = "Nome do user group (QoS rate) do SSID"
+  type        = string
+  default     = "Default"
 }

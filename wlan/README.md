@@ -1,6 +1,6 @@
 # wlan
 
-Creates a wireless network SSID on UniFi Network Controller, mapped to a specific VLAN network, with configurable frequency band, security protocol, and client isolation.
+Cria um SSID no UniFi Network Controller, mapeado a uma rede (VLAN), com banda, segurança e isolamento configuráveis. Segurança é sempre `wpapsk` (PSK); WPA3 é ligado via `wpa3_support`/`wpa3_transition` (misto WPA3+WPA2).
 
 ## Providers
 
@@ -12,6 +12,8 @@ Creates a wireless network SSID on UniFi Network Controller, mapped to a specifi
 
 | Name | Type |
 |------|------|
+| unifi_ap_group.default | data source |
+| unifi_client_qos_rate.default | data source |
 | unifi_wlan.this | resource |
 
 ## Inputs
@@ -19,16 +21,17 @@ Creates a wireless network SSID on UniFi Network Controller, mapped to a specifi
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | ssid | SSID name | `string` | n/a | yes |
-| network_id | Network (VLAN) this SSID belongs to | `string` | n/a | yes |
+| network_id | ID da rede (VLAN) deste SSID | `string` | n/a | yes |
+| band | Banda: '24' (2.4 GHz) ou '5' (5 GHz) | `string` | n/a | yes |
 | passphrase | WPA passphrase | `string` | n/a | yes |
-| band | Frequency band: '24' or '5' | `string` | n/a | yes |
-| wpa3_support | Enable WPA3-SAE support | `bool` | `false` | no |
-| wpa2_support | Enable WPA2 fallback | `bool` | `true` | no |
-| client_isolation | Prevent client-to-client communication | `bool` | `false` | no |
-| ap_group_ids | AP group IDs | `list(string)` | `["all"]` | no |
+| wpa3_support | Habilita WPA3-SAE (misto WPA3+WPA2) | `bool` | `false` | no |
+| client_isolation | Impede comunicação entre clientes | `bool` | `false` | no |
+| ap_group_name | AP group que recebe o SSID | `string` | `"Default"` | no |
+| user_group_name | User group (QoS) do SSID | `string` | `"Default"` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
 | wlan_id | The WLAN resource ID |
+| ssid | SSID name |

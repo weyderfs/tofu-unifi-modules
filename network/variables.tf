@@ -9,12 +9,12 @@ variable "vlan_id" {
 }
 
 variable "subnet" {
-  description = "Subnet in CIDR notation (e.g. [IP_ADDRESS]/25)"
+  description = "Gateway IP + prefix em CIDR (host = gateway da VLAN, gerenciado pelo MikroTik). Ex.: 192.168.20.1/28"
   type        = string
 }
 
-variable "dhcp_enabled" {
-  description = "Whether UniFi DHCP is enabled. Set false — DHCP handled by MikroTik."
-  type        = bool
-  default     = false
+variable "dhcp_guarding_servers" {
+  description = "Lista de servidores DHCP autorizados (MikroTik). Default: gateway do subnet."
+  type        = list(string)
+  default     = null
 }
