@@ -1,7 +1,7 @@
 run "validate_plan" {
-  command = "plan"
+  command = plan
 
-  variables = {
+  variables {
     name    = "IoT"
     vlan_id = 10
     subnet  = "192.168.10.1/25"

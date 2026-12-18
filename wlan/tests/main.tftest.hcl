@@ -1,7 +1,7 @@
 run "validate_plan" {
-  command = "plan"
+  command = plan
 
-  variables = {
+  variables {
     ssid             = "Casa-LAN"
     network_id       = "abc123"
     band             = "24"
