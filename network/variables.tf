@@ -9,12 +9,13 @@ variable "vlan_id" {
 }
 
 variable "subnet" {
-  description = "Gateway IP + prefix em CIDR (host = gateway da VLAN, gerenciado pelo MikroTik). Ex.: 192.168.20.1/28"
+  description = "Gateway IP + prefix em CIDR (host = gateway da VLAN). Opcional: redes vlan-only (third_party_gateway) não são gerenciadas pelo controller."
   type        = string
+  default     = null
 }
 
 variable "dhcp_guarding_servers" {
-  description = "Lista de servidores DHCP autorizados (MikroTik). Default: gateway do subnet."
+  description = "Lista de servidores DHCP autorizados (MikroTik). Quando null, dhcp_guarding não é gerenciado."
   type        = list(string)
   default     = null
 }

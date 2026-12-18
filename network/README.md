@@ -1,6 +1,6 @@
 # network
 
-Cria uma rede VLAN-only no UniFi Network Controller com gateway de terceiros (MikroTik). O UniFi não gerencia DHCP nem roteamento — apenas o VLAN ID, subnet e DHCP guarding apontando pro gateway MikroTik.
+Cria uma rede VLAN-only no UniFi Network Controller com gateway de terceiros (MikroTik). O UniFi não gerencia DHCP nem roteamento — apenas o VLAN ID e, opcionalmente, subnet e DHCP guarding. Quando `subnet`/`dhcp_guarding_servers` não são informados, os atributos não são gerenciados (o controller mantém o que já tem).
 
 ## Providers
 
@@ -20,8 +20,8 @@ Cria uma rede VLAN-only no UniFi Network Controller com gateway de terceiros (Mi
 |------|-------------|------|---------|:--------:|
 | name | Network name in UniFi Controller | `string` | n/a | yes |
 | vlan_id | VLAN ID | `number` | n/a | yes |
-| subnet | Gateway IP + prefix em CIDR (host = gateway MikroTik). Ex.: 192.168.20.1/28 | `string` | n/a | yes |
-| dhcp_guarding_servers | Servidores DHCP autorizados (MikroTik). Default: gateway do subnet | `list(string)` | `null` | no |
+| subnet | Gateway IP + prefix em CIDR (host = gateway MikroTik). Opcional para redes vlan-only | `string` | `null` | no |
+| dhcp_guarding_servers | Servidores DHCP autorizados (MikroTik). Quando `null`, DHCP guarding não é gerenciado | `list(string)` | `null` | no |
 
 ## Outputs
 

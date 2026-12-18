@@ -1,5 +1,5 @@
 locals {
-  gateway_ip = split("/", var.subnet)[0]
+  gateway_ip = var.subnet == null ? null : split("/", var.subnet)[0]
 }
 
 resource "unifi_network" "this" {
@@ -8,8 +8,8 @@ resource "unifi_network" "this" {
   subnet              = var.subnet
   third_party_gateway = true
 
-  dhcp_guarding = {
+  dhcp_guarding = var.dhcp_guarding_servers == null ? null : {
     enabled = true
-    servers = var.dhcp_guarding_servers == null ? [local.gateway_ip] : var.dhcp_guarding_servers
+    servers = var.dhcp_guarding_servers
   }
 }
