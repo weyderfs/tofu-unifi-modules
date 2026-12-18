@@ -1,7 +1,3 @@
-locals {
-  gateway_ip = var.subnet == null ? null : split("/", var.subnet)[0]
-}
-
 resource "unifi_network" "this" {
   name                = var.name
   vlan                = var.vlan_id

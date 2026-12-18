@@ -28,5 +28,4 @@ Cria uma rede VLAN-only no UniFi Network Controller com gateway de terceiros (Mi
 | Name | Description |
 |------|-------------|
 | network_id | UniFi network resource ID |
-| gateway | IP do gateway da rede |
 | subnet | Subnet da rede em CIDR |
